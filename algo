@@ -1,0 +1,6 @@
+observ 9.20 atm straddle of nifty50
+if straddle price goes above vwap price
+and straddle price comes is below its vwap price,
+we will sell straddle,
+overall stoploss is rs 2000
+no target.
