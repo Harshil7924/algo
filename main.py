@@ -75,6 +75,7 @@ def main():
     session = authenticate()
     user_id = session["user_id"]
     user_session = session["user_session"]
+    susertoken = session["susertoken"]
     act_id = session["act_id"]
     logger.info("Authenticated as %s", user_id)
 
@@ -116,7 +117,7 @@ def main():
     strategy = StraddleStrategy(api, ce_contract, pe_contract)
 
     # --- Step 5: Connect WebSocket ---
-    ws = MarketDataWS(user_id, user_session, act_id)
+    ws = MarketDataWS(user_id, susertoken, act_id)
 
     def on_tick(token, ltp):
         strategy.on_tick(token, ltp)

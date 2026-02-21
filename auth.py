@@ -145,14 +145,22 @@ def authenticate():
     user_session = sso_result["accessToken"]
     client_id = sso_result.get("clientId", user_id)
 
-    # Create WebSocket session
-    _create_ws_session(user_id, user_session)
+    # Create WebSocket session and capture the susertoken
+    ws_data = _create_ws_session(user_id, user_session)
+    susertoken = None
+    if ws_data and isinstance(ws_data, dict):
+        susertoken = ws_data.get("susertoken") or ws_data.get("sUserToken")
+        logger.info("Got susertoken from WS session: %s", "yes" if susertoken else "no")
+
+    if not susertoken:
+        logger.warning("No susertoken from createWsSess — WS auth will likely fail")
 
     return {
         # Keep both callback userId and clientId; brokers may require either for WS.
         "ws_user_id": user_id,
         "user_id": user_id,
         "user_session": user_session,
+        "susertoken": susertoken,
         "act_id": user_id,
         "client_id": client_id,
     }

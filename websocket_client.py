@@ -1,4 +1,3 @@
-import hashlib
 import json
 import logging
 import ssl
@@ -23,20 +22,15 @@ class MarketDataWS:
         ws.subscribe(["NFO|12345", "NFO|12346"])
     """
 
-    def __init__(self, user_id: str, user_session: str, act_id: str):
+    def __init__(self, user_id: str, susertoken: str, act_id: str):
         self.user_id = user_id
-        self.user_session = user_session
+        self.susertoken = susertoken
         self.act_id = act_id
         self.on_tick = None  # callback: (token: str, ltp: float) -> None
         self._ws = None
         self._connected = threading.Event()
         self._heartbeat_thread = None
         self._stop = False
-
-    def _session_hash(self) -> str:
-        """Double SHA-256 hash of session token required for susertoken."""
-        first = hashlib.sha256(self.user_session.encode()).hexdigest()
-        return hashlib.sha256(first.encode()).hexdigest()
 
     def connect(self):
         """Connect to the WebSocket in a background thread."""
@@ -50,7 +44,7 @@ class MarketDataWS:
                 "t": "c",
                 "uid": ws_uid,
                 "actid": ws_uid,
-                "susertoken": self._session_hash(),
+                "susertoken": self.susertoken,
                 "source": "API",
             })
             ws.send(auth_msg)
