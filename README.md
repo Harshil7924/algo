@@ -24,10 +24,23 @@ Automated options trading bot using the Jainam Protrade API. Sells an ATM Nifty5
 
 ## Setup
 
+### macOS / Linux
+
 ```bash
 # Create and activate venv
 python3 -m venv venv
 source venv/bin/activate
+
+# Install dependencies
+pip install requests websocket-client
+```
+
+### Windows
+
+```cmd
+# Create and activate venv
+python -m venv venv
+venv\Scripts\activate
 
 # Install dependencies
 pip install requests websocket-client
